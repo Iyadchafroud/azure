@@ -22,7 +22,6 @@ app.http("modifyResponse", {
 
     try {
       const result = await queueClient.sendMessage(
-        // ✅ Encoder le message en base64 (bonne pratique Azure Queue)
         Buffer.from(JSON.stringify({ name, url: request.url })).toString(
           "base64",
         ),
@@ -31,7 +30,6 @@ app.http("modifyResponse", {
     } catch (error) {
       context.log.error(`Queue error: ${error.message}`);
       return { status: 500, body: "Failed to queue message" };
-      // ✅ Ne pas exposer error.message en prod (info sensible)
     }
 
     context.log(`Processed request for url "${request.url}"`);
